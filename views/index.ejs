@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación 3 - Gabriel Muñoz</title>
+  <style>
+    /* ===== RESET Y FUENTES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 50px 60px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header .icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header .subtitle {
+      color: #6c757d;
+      font-size: 16px;
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: #28a745;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== MENÚ DE TARJETAS ===== */
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: #1a1a2e;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border-color: #667eea;
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-card .emoji {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-card .title {
+      font-size: 18px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-card .desc {
+      font-size: 13px;
+      color: #6c757d;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-card .arrow {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #667eea;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    /* Colores específicos para cada tarjeta */
+    .menu-card.primary:hover {
+      border-color: #667eea;
+    }
+    .menu-card.success:hover {
+      border-color: #28a745;
+    }
+    .menu-card.warning:hover {
+      border-color: #ffc107;
+    }
+    .menu-card.danger:hover {
+      border-color: #dc3545;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e9ecef;
+      color: #adb5bd;
+      font-size: 13px;
+    }
+
+    .footer .heart {
+      color: #dc3545;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+      .menu {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .header h1 {
+        font-size: 24px;
+      }
+      .menu-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <span class="icon">
+      </span>
+      <h1>Evaluación <span>3</span></h1>
+      <p class="subtitle">Gabriel Muñoz · Búsqueda avanzada con MongoDB</p>
+      <span class="badge">✅ Sistema funcionando</span>
+    </div>
+
+    <!-- ===== MENÚ ===== -->
+    <div class="menu">
+      <!-- Ver Usuarios -->
+      <a href="/api/usuarios" class="menu-card primary">
+        <span class="emoji">👥</span>
+        <div class="title">Ver Usuarios</div>
+        <div class="desc">Listado completo en JSON</div>
+        <span class="arrow">Ver →</span>
+      </a>
+
+      <!-- Crear Usuario -->
+      <a href="/usuario/nuevo" class="menu-card success">
+        <span class="emoji">➕</span>
+        <div class="title">Crear Usuario</div>
+        <div class="desc">Registra un nuevo usuario</div>
+        <span class="arrow">Crear →</span>
+      </a>
+
+      <!-- Ver Pedidos -->
+      <a href="/api/pedidos" class="menu-card warning">
+        <span class="emoji">📦</span>
+        <div class="title">Ver Pedidos</div>
+        <div class="desc">Lista con datos de usuarios</div>
+        <span class="arrow">Ver →</span>
+      </a>
+
+      <!-- Crear Pedido -->
+      <a href="/pedido/nuevo" class="menu-card danger">
+        <span class="emoji">🛒</span>
+        <div class="title">Crear Pedido</div>
+        <div class="desc">Asocia un pedido a un usuario</div>
+        <span class="arrow">Crear →</span>
+      </a>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      Hecho con <span class="heart">❤️</span> para la Evaluación 3 · 
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Pedidos</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .mensaje { margin: 20px; font-size: 18px; color: #555; }
+        .boton { 
+            display: inline-block; 
+            margin: 10px; 
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px; 
+        }
+        .boton:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>📦 Listado de Pedidos</h1>
+    <a href="/" class="boton">🏠 Volver al inicio</a>
+    <a href="/pedido/nuevo" class="boton">➕ Crear nuevo pedido</a>
+
+    <% if (pedidos && pedidos.length > 0) { %>
+    <table>
+        <thead>
+            <tr>
+                <th>ID Pedido</th>
+                <th>Usuario (RUT)</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Total</th>
+                <th>Fecha Pedido</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% pedidos.forEach(p => { %>
+            <tr>
+                <td><%= p._id %></td>
+                <td><%= p.usuarioInfo.nombre %> (<%= p.usuarioInfo.rut %>)</td>
+                <td><%= p.producto %></td>
+                <td><%= p.cantidad %></td>
+                <td><%= p.precioTotal %></td>
+                <td><%= p.fechaPedido.toLocaleDateString() %></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <% } else { %>
+    <p class="mensaje">No hay pedidos registrados. ¡Crea uno!</p>
+    <% } %>
+</body>
+</html>

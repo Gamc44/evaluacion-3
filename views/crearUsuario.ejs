@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Usuario</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      max-width: 600px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #1a73e8;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .step {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+    .step.active {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #1a73e8;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(26,115,232,0.2);
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-right: 10px;
+    }
+    .btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #1557b0;
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .btn-secondary:hover {
+      background: #ccc;
+    }
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #1e7e34;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .step-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+      transition: background 0.3s;
+    }
+    .dot.active {
+      background: #1a73e8;
+      transform: scale(1.2);
+    }
+    .volver {
+      display: inline-block;
+      margin-top: 20px;
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .volver:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>➕ Crear Nuevo Usuario</h1>
+
+  <!-- Indicadores de paso -->
+  <div class="step-indicators">
+    <span class="dot active" id="dot1"></span>
+    <span class="dot" id="dot2"></span>
+  </div>
+
+  <form action="/api/usuarios" method="POST" id="usuarioForm">
+    <!-- PASO 1 -->
+    <div class="step active" id="step1">
+      <div class="form-group">
+        <label>Nombre completo *</label>
+        <input type="text" name="nombre" placeholder="Ej: Gabriel Muñoz" required>
+      </div>
+      <div class="form-group">
+        <label>RUT *</label>
+        <input type="text" name="rut" placeholder="Ej: 12345678-5" required>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico *</label>
+        <input type="email" name="correo" placeholder="ejemplo@correo.cl" required>
+      </div>
+      <div class="buttons">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="siguientePaso()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="step" id="step2">
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" name="telefono" placeholder="Ej: +56912345678">
+      </div>
+      <div class="form-group">
+        <label>Fecha de Nacimiento *</label>
+        <input type="date" name="fechaNacimiento" required>
+      </div>
+      <div class="form-group">
+        <label>Nacionalidad (código ISO 2 letras) *</label>
+        <input type="text" name="nacionalidad" placeholder="CL, AR, PE..." maxlength="2" required>
+      </div>
+      <div class="form-group">
+        <label>Género</label>
+        <select name="genero">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="O">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Comuna *</label>
+        <input type="text" name="direccion[comuna]" placeholder="Ej: Santiago" required>
+      </div>
+      <div class="form-group">
+        <label>Calle *</label>
+        <input type="text" name="direccion[calle]" placeholder="Ej: Av. Libertador" required>
+      </div>
+      <div class="form-group">
+        <label>Número *</label>
+        <input type="text" name="direccion[numero]" placeholder="Ej: 123" required>
+      </div>
+      <div class="form-group">
+        <label>Departamento / Oficina</label>
+        <input type="text" name="direccion[departamento]" placeholder="Ej: 4to B">
+      </div>
+      <div class="form-group">
+        <label>Contraseña *</label>
+        <input type="password" name="contrasena" placeholder="Mínimo 6 caracteres" required>
+      </div>
+      <div class="buttons">
+        <button type="button" class="btn btn-secondary" onclick="pasoAnterior()">← Atrás</button>
+        <button type="submit" class="btn btn-success">✅ Crear Usuario</button>
+      </div>
+    </div>
+  </form>
+
+  <a href="/" class="volver">← Volver al inicio</a>
+</div>
+
+<script>
+  function siguientePaso() {
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('dot1').classList.remove('active');
+    document.getElementById('dot2').classList.add('active');
+    // Validación básica: asegurar que los campos del paso 1 estén llenos
+    const nombre = document.querySelector('input[name="nombre"]').value.trim();
+    const rut = document.querySelector('input[name="rut"]').value.trim();
+    const correo = document.querySelector('input[name="correo"]').value.trim();
+    if (!nombre || !rut || !correo) {
+      alert('Por favor completa todos los campos del paso 1 antes de continuar.');
+      // Volver al paso 1
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step1').classList.add('active');
+      document.getElementById('dot2').classList.remove('active');
+      document.getElementById('dot1').classList.add('active');
+    }
+  }
+
+  function pasoAnterior() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('dot2').classList.remove('active');
+    document.getElementById('dot1').classList.add('active');
+  }
+</script>
+</body>
+</html>
